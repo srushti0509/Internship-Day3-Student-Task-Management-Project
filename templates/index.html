@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Task Management</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Student Task Management System</h1>
+    <p>Manage and track your academic tasks</p>
+
+    <div class="dashboard">
+        <div class="card">Total Tasks<h2>{{ total }}</h2></div>
+        <div class="card">Pending<h2>{{ pending }}</h2></div>
+        <div class="card">In Progress<h2>{{ progress }}</h2></div>
+        <div class="card">Completed<h2>{{ completed }}</h2></div>
+    </div>
+
+    <h2>Add New Task</h2>
+
+    <form action="/add" method="POST">
+        <input type="text" name="title"
+               placeholder="Enter task title" required>
+
+        <textarea name="description"
+                  placeholder="Task description"></textarea>
+
+        <label>Deadline</label>
+        <input type="date" name="deadline">
+
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h2>My Tasks</h2>
+
+    {% for task in tasks %}
+    <div class="task">
+        <h3>{{ task.title }}</h3>
+        <p>{{ task.description }}</p>
+        <p>Deadline: {{ task.deadline or 'Not set' }}</p>
+        <p>Status: {{ task.status }}</p>
+
+        <a href="/edit/{{ task.id }}">Edit</a>
+
+        <form action="/delete/{{ task.id }}" method="POST">
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+    {% else %}
+    <p>No tasks added yet.</p>
+    {% endfor %}
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
